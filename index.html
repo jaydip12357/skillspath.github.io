@@ -591,6 +591,159 @@
     .iv-course .c-meta { font-size: var(--font-caption); color: var(--label-tertiary); }
     .iv-course a { color: var(--accent); font-size: var(--font-subhead); font-weight: 500; text-decoration: none; }
     .iv-course a:hover { text-decoration: underline; }
+
+    /* ── Skill Gap Heatmap ── */
+    #skill-heatmap { display: none; margin-bottom: var(--space-5); }
+    .heatmap-inner {
+      background: var(--surface); border: 1px solid var(--separator); border-radius: var(--radius-lg);
+      padding: var(--space-6); box-shadow: var(--shadow-md);
+    }
+    .heatmap-inner h2 { font-size: var(--font-body); font-weight: 600; margin-bottom: var(--space-2); }
+    .heatmap-subtitle { font-size: var(--font-subhead); color: var(--label-tertiary); margin-bottom: var(--space-5); }
+    .heatmap-legend { display: flex; gap: var(--space-4); margin-bottom: var(--space-4); flex-wrap: wrap; }
+    .heatmap-legend-item { display: flex; align-items: center; gap: var(--space-2); font-size: var(--font-caption); color: var(--label-secondary); }
+    .heatmap-legend-dot { width: 10px; height: 10px; border-radius: 2px; }
+    .heatmap-legend-dot.covered { background: #42be65; }
+    .heatmap-legend-dot.partial { background: #f1c21b; }
+    .heatmap-legend-dot.missing { background: #fa4d56; }
+    .heatmap-grid { display: flex; flex-direction: column; gap: var(--space-2); }
+    .heatmap-row {
+      display: grid; grid-template-columns: 140px 1fr 80px; gap: var(--space-3); align-items: center;
+      padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm);
+      background: var(--bg); border: 1px solid var(--separator);
+    }
+    .heatmap-skill { font-size: var(--font-subhead); font-weight: 500; color: var(--label); text-transform: capitalize; }
+    .heatmap-bar-wrap { height: 8px; background: rgba(255,255,255,0.06); border-radius: 4px; overflow: hidden; }
+    .heatmap-bar { height: 100%; border-radius: 4px; transition: width 0.6s var(--ease); }
+    .heatmap-bar.covered { background: linear-gradient(90deg, #42be65, #24a148); }
+    .heatmap-bar.partial { background: linear-gradient(90deg, #f1c21b, #d2a106); }
+    .heatmap-bar.missing { background: linear-gradient(90deg, #fa4d56, #da1e28); }
+    .heatmap-pct { font-size: var(--font-caption); font-family: var(--font-mono); font-weight: 600; text-align: right; }
+    .heatmap-pct.covered { color: #42be65; }
+    .heatmap-pct.partial { color: #f1c21b; }
+    .heatmap-pct.missing { color: #fa4d56; }
+    .heatmap-score {
+      display: flex; align-items: center; gap: var(--space-4); margin-top: var(--space-5);
+      padding: var(--space-4); background: var(--bg); border-radius: var(--radius-md); border: 1px solid var(--separator);
+    }
+    .heatmap-score-ring {
+      width: 64px; height: 64px; position: relative; flex-shrink: 0;
+    }
+    .heatmap-score-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .heatmap-score-ring .ring-bg { fill: none; stroke: rgba(255,255,255,0.08); stroke-width: 6; }
+    .heatmap-score-ring .ring-fg { fill: none; stroke-width: 6; stroke-linecap: round; transition: stroke-dashoffset 1s var(--ease); }
+    .heatmap-score-num { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: var(--font-headline); font-weight: 700; }
+    .heatmap-score-text { font-size: var(--font-subhead); color: var(--label-secondary); line-height: 1.5; }
+    .heatmap-score-text strong { color: var(--label); }
+
+    /* ── Timeline connector ── */
+    .rm-list.timeline { position: relative; }
+    .rm-list.timeline::before {
+      content: ''; position: absolute; left: 1.125rem; top: 2.5rem; bottom: 2.5rem;
+      width: 2px; background: linear-gradient(180deg, var(--accent), var(--accent-cyan), var(--purple));
+      border-radius: 1px; opacity: 0.4;
+    }
+    .rm-item.timeline-item { position: relative; }
+    .rm-item.timeline-item .rm-num {
+      position: relative; z-index: 1;
+      box-shadow: 0 0 0 4px var(--bg);
+    }
+    .rm-est {
+      display: inline-flex; align-items: center; gap: var(--space-2);
+      font-size: var(--font-caption); color: var(--label-tertiary); font-weight: 500;
+    }
+    .rm-est svg { opacity: 0.5; }
+
+    /* ── Progress tracker ── */
+    .progress-overview {
+      display: flex; align-items: center; gap: var(--space-4);
+      padding: var(--space-4); background: var(--surface); border: 1px solid var(--separator);
+      border-radius: var(--radius-md); margin-bottom: var(--space-5);
+    }
+    .progress-overview.hidden { display: none; }
+    .progress-bar-wrap { flex: 1; height: 6px; background: rgba(255,255,255,0.06); border-radius: 3px; overflow: hidden; }
+    .progress-bar { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-cyan)); border-radius: 3px; transition: width 0.4s var(--ease); }
+    .progress-text { font-size: var(--font-subhead); color: var(--label-secondary); white-space: nowrap; }
+    .progress-text strong { color: var(--label); }
+    .rm-check {
+      width: 22px; height: 22px; border-radius: 4px; border: 2px solid rgba(255,255,255,0.2);
+      background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center;
+      transition: all 0.15s var(--ease); flex-shrink: 0;
+    }
+    .rm-check:hover { border-color: var(--accent); }
+    .rm-check.checked { background: var(--success); border-color: var(--success); }
+    .rm-check svg { opacity: 0; width: 14px; height: 14px; fill: white; transition: opacity 0.15s var(--ease); }
+    .rm-check.checked svg { opacity: 1; }
+
+    /* ── Job Matching ── */
+    #job-matching { display: none; margin-top: var(--space-8); }
+    .jobs-header { margin-bottom: var(--space-5); }
+    .jobs-header h3 { font-size: var(--font-title3); font-weight: 600; margin-bottom: var(--space-2); }
+    .jobs-header p { font-size: var(--font-subhead); color: var(--label-secondary); }
+    .jobs-grid { display: flex; flex-direction: column; gap: var(--space-3); }
+    .job-card {
+      background: var(--surface); border: 1px solid var(--separator); border-radius: var(--radius-lg);
+      padding: var(--space-5); display: flex; justify-content: space-between; align-items: flex-start;
+      gap: var(--space-4); box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    }
+    .job-card:hover { border-color: rgba(15,98,254,.3); box-shadow: var(--shadow-md); }
+    .job-title { font-size: var(--font-body); font-weight: 600; margin-bottom: var(--space-1); }
+    .job-company { font-size: var(--font-subhead); color: var(--accent); margin-bottom: var(--space-2); }
+    .job-skills { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+    .job-skill-tag {
+      font-size: var(--font-caption); padding: 2px 8px; border-radius: var(--radius-sm);
+      background: rgba(255,255,255,0.06); color: var(--label-secondary);
+    }
+    .job-skill-tag.match { background: rgba(25,128,56,.15); color: #42be65; border: 1px solid rgba(25,128,56,.25); }
+    .job-cta { flex-shrink: 0; }
+    .job-unlock {
+      font-size: var(--font-caption); color: var(--label-tertiary); margin-top: var(--space-2);
+      display: flex; align-items: center; gap: var(--space-1);
+    }
+    .job-unlock svg { opacity: 0.5; }
+
+    /* ── Resume Bullet Generator ── */
+    #resume-gen { display: none; margin-top: var(--space-6); }
+    .resume-gen-inner {
+      background: linear-gradient(135deg, rgba(105,41,196,.08), rgba(15,98,254,.08));
+      border: 1px solid rgba(105,41,196,.3); border-radius: var(--radius-lg);
+      padding: var(--space-6);
+    }
+    .resume-gen-inner h3 { font-size: var(--font-headline); font-weight: 600; margin-bottom: var(--space-2); }
+    .resume-gen-inner > p { font-size: var(--font-subhead); color: var(--label-secondary); margin-bottom: var(--space-5); }
+    .resume-bullets { display: flex; flex-direction: column; gap: var(--space-3); }
+    .resume-bullet {
+      display: flex; align-items: flex-start; gap: var(--space-3);
+      background: var(--surface); border: 1px solid var(--separator); border-radius: var(--radius-md);
+      padding: var(--space-3) var(--space-4); font-size: var(--font-subhead); line-height: 1.5;
+      color: var(--label-secondary);
+    }
+    .resume-bullet .bullet-icon {
+      width: 20px; height: 20px; border-radius: 4px; background: rgba(105,41,196,.2);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;
+    }
+    .resume-bullet .bullet-icon svg { width: 12px; height: 12px; fill: #be95ff; }
+    .resume-bullet .bullet-text { flex: 1; }
+    .resume-copy-all {
+      margin-top: var(--space-4); background: var(--purple); border: none; color: white;
+      font-family: var(--font-stack); font-size: var(--font-subhead); font-weight: 600;
+      padding: var(--space-2) var(--space-4); border-radius: var(--radius-sm); cursor: pointer;
+      transition: background 0.15s var(--ease);
+    }
+    .resume-copy-all:hover { background: #8a3ffc; }
+    .resume-copy-all.copied { background: var(--success); }
+
+    @media (max-width: 768px) {
+      .heatmap-row { grid-template-columns: 100px 1fr 60px; }
+      .heatmap-score { flex-direction: column; text-align: center; }
+      .job-card { flex-direction: column; }
+      .job-cta { align-self: flex-start; }
+    }
+    @media (max-width: 480px) {
+      .heatmap-row { grid-template-columns: 1fr; gap: var(--space-1); }
+      .heatmap-bar-wrap { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -687,6 +840,21 @@
     </div>
   </div>
 
+  <!-- Skill Gap Heatmap -->
+  <div id="skill-heatmap">
+    <div class="heatmap-inner">
+      <h2>Skill Gap Analysis</h2>
+      <div class="heatmap-subtitle">How your background maps to your target role's requirements</div>
+      <div class="heatmap-legend">
+        <div class="heatmap-legend-item"><div class="heatmap-legend-dot covered"></div> Covered</div>
+        <div class="heatmap-legend-item"><div class="heatmap-legend-dot partial"></div> Partial</div>
+        <div class="heatmap-legend-item"><div class="heatmap-legend-dot missing"></div> Gap</div>
+      </div>
+      <div class="heatmap-grid" id="heatmap-grid"></div>
+      <div class="heatmap-score" id="heatmap-score"></div>
+    </div>
+  </div>
+
   <div id="roadmap">
     <div class="rm-header">
       <h2>Your IBM SkillsBuild Roadmap</h2>
@@ -700,7 +868,31 @@
       <div class="gap-row-label" id="rm-gaps-label" style="display:none">Identified skill gaps</div>
       <div class="gap-row" id="rm-gaps"></div>
     </div>
-    <div class="rm-list" id="rm-list"></div>
+    <div class="progress-overview hidden" id="progress-overview">
+      <div class="progress-text"><strong id="progress-count">0</strong> / <span id="progress-total">0</span> completed</div>
+      <div class="progress-bar-wrap"><div class="progress-bar" id="progress-bar" style="width:0%"></div></div>
+      <div class="progress-text" id="progress-pct">0%</div>
+    </div>
+    <div class="rm-list timeline" id="rm-list"></div>
+
+    <!-- Job Matching Section -->
+    <div id="job-matching">
+      <div class="jobs-header">
+        <h3>Jobs You'll Qualify For</h3>
+        <p>Complete your roadmap to unlock these career opportunities</p>
+      </div>
+      <div class="jobs-grid" id="jobs-grid"></div>
+    </div>
+
+    <!-- Resume Bullet Generator -->
+    <div id="resume-gen">
+      <div class="resume-gen-inner">
+        <h3>Resume Bullets — Ready to Copy</h3>
+        <p>Add these to your resume after completing the roadmap courses</p>
+        <div class="resume-bullets" id="resume-bullets"></div>
+        <button class="resume-copy-all" id="resume-copy-btn" onclick="copyAllBullets()">Copy all to clipboard</button>
+      </div>
+    </div>
 
     <!-- Mock Interview CTA — shown after roadmap -->
     <div class="interview-cta" id="interview-cta">
@@ -710,6 +902,42 @@
     </div>
   </div>
 </main>
+
+<!-- Voice Interview Modal -->
+<div class="iv-overlay" id="iv-overlay">
+  <div class="iv-modal">
+    <div class="iv-head">
+      <h3 id="iv-title">Mock Interview</h3>
+      <button class="iv-close" onclick="closeIV()">&times;</button>
+    </div>
+    <div class="iv-body">
+      <div class="iv-progress" id="iv-progress"></div>
+      <div class="iv-status" id="iv-status">Starting interview...</div>
+
+      <div class="iv-speaker interviewer" id="iv-interviewer">
+        <div class="iv-lbl">Interviewer</div>
+        <div id="iv-q"></div>
+      </div>
+
+      <div class="iv-speaker you" id="iv-you" style="display:none">
+        <div class="iv-lbl">You</div>
+        <div id="iv-a"></div>
+      </div>
+
+      <div class="iv-feedback" id="iv-fb"></div>
+
+      <div class="iv-mic-wrap" id="iv-mic-wrap" style="display:none">
+        <button class="iv-mic" id="iv-mic" onclick="toggleIVMic()">
+          <svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm-1-9c0-.55.45-1 1-1s1 .45 1 1v6c0 .55-.45 1-1 1s-1-.45-1-1V5z"/><path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/></svg>
+        </button>
+        <div class="iv-mic-label" id="iv-mic-label">Tap to speak</div>
+      </div>
+
+      <div class="iv-spin" id="iv-spin"></div>
+      <div id="iv-report"></div>
+    </div>
+  </div>
+</div>
 
 <footer>Built by Jaideep Aher, Roshan Gill &amp; Jonas Neves at <abbr title="North Carolina Central University — HBCU">NCCU</abbr> · IBM SkillsBuild AI Hackathon · 2026 · <a href="https://github.com/skillspath/skillspath.github.io" target="_blank" rel="noopener" style="color:var(--label-tertiary);text-decoration:none">GitHub ↗</a></footer>
 
@@ -1424,6 +1652,14 @@ window.submit = async () => {
   document.getElementById('agent-panel').style.display = 'none';
   document.getElementById('profile-card').style.display = 'none';
   document.getElementById('roadmap').style.display = 'none';
+  document.getElementById('skill-heatmap').style.display = 'none';
+  document.getElementById('job-matching').style.display = 'none';
+  document.getElementById('resume-gen').style.display = 'none';
+  document.getElementById('progress-overview').classList.add('hidden');
+  document.getElementById('heatmap-grid').innerHTML = '';
+  document.getElementById('heatmap-score').innerHTML = '';
+  document.getElementById('jobs-grid').innerHTML = '';
+  document.getElementById('resume-bullets').innerHTML = '';
 
   const activeTools = window._resumeText
     ? [...TOOLS, {
@@ -1712,7 +1948,53 @@ function showRoadmap(data) {
   rm.style.display = 'block';
   // Show mock interview CTA
   document.getElementById('interview-cta').style.display = 'block';
-  setTimeout(() => rm.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+
+  // ── Enhanced features ──
+  loadProgress();
+
+  // Timeline + checkboxes + week estimates
+  const rmList = document.getElementById('rm-list');
+  rmList.classList.add('timeline');
+  const rmItems = rmList.querySelectorAll('.rm-item');
+  rmItems.forEach((itm, i) => {
+    itm.classList.add('timeline-item');
+    const courseId = data.roadmap?.[i]?.course_id || `course-${i}`;
+    const totalHoursBefore = (data.roadmap || []).slice(0, i).reduce((s, c) => s + (c.duration_hours || 0), 0);
+    const weekNum = Math.floor(totalHoursBefore / 10) + 1;
+    const metaDiv = itm.querySelector('.rm-meta');
+    if (metaDiv) {
+      const est = document.createElement('span');
+      est.className = 'rm-est';
+      est.innerHTML = `<svg width="10" height="10" viewBox="0 0 16 16" fill="currentColor"><path d="M8 3.5a.5.5 0 0 0-1 0V8a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 7.71V3.5z"/><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0z"/></svg> Week ${weekNum}`;
+      metaDiv.appendChild(est);
+    }
+    const actionDiv = itm.querySelector('.rm-action');
+    if (actionDiv) {
+      const check = document.createElement('button');
+      check.className = `rm-check${_progressState[courseId] ? ' checked' : ''}`;
+      check.title = 'Mark as completed';
+      check.innerHTML = `<svg viewBox="0 0 16 16"><path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"/></svg>`;
+      check.onclick = () => toggleCourseComplete(courseId, check);
+      actionDiv.prepend(check);
+    }
+  });
+  updateProgressUI(rmItems.length);
+
+  // Skill gap heatmap
+  const canvasData = _canvasCache || demoData();
+  const heatmapData = computeHeatmap(window._matchedRole, canvasData.courses, canvasData.grades, data.skill_gaps);
+  renderHeatmap(heatmapData, window._matchedRole?.title);
+
+  // Job matching
+  const careerGoal = document.getElementById('interests').value.trim();
+  renderJobMatching(careerGoal, data.roadmap, heatmapData);
+
+  // Resume bullets
+  renderResumeBullets(data.student_name, data.roadmap, window._matchedRole, heatmapData);
+
+  setTimeout(() => {
+    document.getElementById('skill-heatmap')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 100);
 }
 
 function showErr(msg) {
@@ -1720,6 +2002,243 @@ function showErr(msg) {
   el.textContent = msg; el.style.display = 'block';
 }
 function clearErr() { document.getElementById('form-err').style.display = 'none'; }
+
+// ── Voice Mock Interview ──────────────────────────────────────────────────────
+const IV_API = 'http://localhost:8000'; // InternMatch FastAPI backend (run locally)
+let ivSession = null;
+let ivRec = null;
+let ivRecording = false;
+let ivSynth = window.speechSynthesis;
+
+window.openMockInterview = async function() {
+  const overlay = document.getElementById('iv-overlay');
+  overlay.classList.add('open');
+  resetIVUI();
+
+  const targetRole = document.getElementById('interests')?.value.trim().slice(0, 80) || 'Software Engineering Intern';
+  const skillGaps = (window._ivSkillGaps || []).slice(0, 8);
+  const completedCourses = [];
+  const sbData = window._lastSkillsBuild;
+  if (sbData?.completedCourses) {
+    sbData.completedCourses.forEach(c => completedCourses.push(c.title));
+  }
+
+  document.getElementById('iv-status').textContent = 'Preparing your interview...';
+  document.getElementById('iv-spin').style.display = 'block';
+  document.getElementById('iv-title').textContent = `Mock Interview — ${targetRole}`;
+
+  try {
+    const resp = await fetch(`${IV_API}/interview/start`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        job_title: targetRole,
+        company: 'Tech Company',
+        job_description: `Internship role requiring: ${skillGaps.join(', ')}`,
+        skills_found: skillGaps,
+        user_skills: completedCourses,
+        user_skill_gaps: skillGaps,
+      }),
+    });
+    const data = await resp.json();
+    if (data.error) throw new Error(data.error);
+    ivSession = data;
+    showIVQuestion(data.question, data.current_question, data.total_questions);
+  } catch (e) {
+    document.getElementById('iv-status').textContent = 'Error: ' + e.message;
+    document.getElementById('iv-spin').style.display = 'none';
+  }
+};
+
+function resetIVUI() {
+  document.getElementById('iv-q').textContent = '';
+  document.getElementById('iv-a').textContent = '';
+  document.getElementById('iv-fb').innerHTML = '';
+  document.getElementById('iv-fb').style.display = 'none';
+  document.getElementById('iv-you').style.display = 'none';
+  document.getElementById('iv-mic-wrap').style.display = 'none';
+  document.getElementById('iv-spin').style.display = 'none';
+  document.getElementById('iv-report').innerHTML = '';
+  document.getElementById('iv-progress').innerHTML = '';
+  document.getElementById('iv-status').textContent = '';
+  ivSession = null;
+  ivRecording = false;
+  if (ivRec) { try { ivRec.abort(); } catch(_){} ivRec = null; }
+  ivSynth.cancel();
+}
+
+function showIVQuestion(question, current, total) {
+  document.getElementById('iv-spin').style.display = 'none';
+  const prog = document.getElementById('iv-progress');
+  prog.innerHTML = '';
+  for (let i = 1; i <= total; i++) {
+    const dot = document.createElement('span');
+    dot.className = 'iv-dot' + (i < current ? ' done' : '') + (i === current ? ' active' : '');
+    prog.appendChild(dot);
+  }
+  document.getElementById('iv-status').textContent = `Question ${current} of ${total}`;
+  document.getElementById('iv-q').textContent = question;
+  document.getElementById('iv-interviewer').style.display = 'block';
+  document.getElementById('iv-you').style.display = 'none';
+  document.getElementById('iv-fb').style.display = 'none';
+  document.getElementById('iv-a').textContent = '';
+  speak(question, () => {
+    document.getElementById('iv-mic-wrap').style.display = 'flex';
+    document.getElementById('iv-mic-label').textContent = 'Tap to speak your answer';
+  });
+}
+
+function speak(text, onEnd) {
+  ivSynth.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.rate = 1.0;
+  utter.pitch = 1.0;
+  const voices = ivSynth.getVoices();
+  const preferred = voices.find(v => v.name.includes('Samantha')) ||
+                    voices.find(v => v.lang.startsWith('en') && v.localService) ||
+                    voices[0];
+  if (preferred) utter.voice = preferred;
+  utter.onend = () => { if (onEnd) onEnd(); };
+  ivSynth.speak(utter);
+}
+
+window.toggleIVMic = function() {
+  if (ivRecording) { stopIVRec(); } else { startIVRec(); }
+};
+
+function startIVRec() {
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRec) {
+    document.getElementById('iv-mic-label').textContent = 'Speech not supported in this browser';
+    return;
+  }
+  ivRec = new SpeechRec();
+  ivRec.continuous = true;
+  ivRec.interimResults = true;
+  ivRec.lang = 'en-US';
+  let transcript = '';
+  ivRec.onresult = (e) => {
+    transcript = '';
+    for (let i = 0; i < e.results.length; i++) {
+      transcript += e.results[i][0].transcript;
+    }
+    document.getElementById('iv-a').textContent = transcript;
+    document.getElementById('iv-you').style.display = 'block';
+  };
+  ivRec.onerror = (e) => {
+    if (e.error !== 'aborted') {
+      document.getElementById('iv-mic-label').textContent = 'Mic error: ' + e.error + '. Tap to retry.';
+    }
+    ivRecording = false;
+    document.getElementById('iv-mic').classList.remove('rec');
+  };
+  ivRec.onend = () => {
+    if (ivRecording) {
+      ivRecording = false;
+      document.getElementById('iv-mic').classList.remove('rec');
+      const answer = document.getElementById('iv-a').textContent.trim();
+      if (answer) { submitIVAnswer(answer); }
+      else { document.getElementById('iv-mic-label').textContent = 'No speech detected. Tap to try again.'; }
+    }
+  };
+  ivRec.start();
+  ivRecording = true;
+  document.getElementById('iv-mic').classList.add('rec');
+  document.getElementById('iv-mic-label').textContent = 'Listening… tap to stop';
+  document.getElementById('iv-you').style.display = 'block';
+  document.getElementById('iv-a').textContent = '';
+}
+
+function stopIVRec() {
+  ivRecording = false;
+  document.getElementById('iv-mic').classList.remove('rec');
+  if (ivRec) { try { ivRec.stop(); } catch(_){} }
+}
+
+async function submitIVAnswer(answer) {
+  document.getElementById('iv-mic-wrap').style.display = 'none';
+  document.getElementById('iv-spin').style.display = 'block';
+  document.getElementById('iv-status').textContent = 'Evaluating your answer...';
+  try {
+    const resp = await fetch(`${IV_API}/interview/answer`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ session_id: ivSession.session_id, answer: answer }),
+    });
+    const data = await resp.json();
+    if (data.error) throw new Error(data.error);
+    document.getElementById('iv-spin').style.display = 'none';
+    if (data.interview_complete) {
+      renderIVReport(data);
+    } else {
+      if (data.feedback) {
+        const fb = document.getElementById('iv-fb');
+        fb.style.display = 'block';
+        fb.innerHTML = `<strong>Score: ${data.score}/5</strong><br>${data.feedback}`;
+        speak(data.feedback, () => {
+          setTimeout(() => { showIVQuestion(data.question, data.current_question, data.total_questions); }, 500);
+        });
+      } else {
+        showIVQuestion(data.question, data.current_question, data.total_questions);
+      }
+    }
+  } catch (e) {
+    document.getElementById('iv-spin').style.display = 'none';
+    document.getElementById('iv-status').textContent = 'Error: ' + e.message;
+    document.getElementById('iv-mic-wrap').style.display = 'flex';
+  }
+}
+
+function renderIVReport(data) {
+  const report = data.report || {};
+  const rEl = document.getElementById('iv-report');
+  document.getElementById('iv-status').textContent = 'Interview Complete!';
+  document.getElementById('iv-mic-wrap').style.display = 'none';
+  document.getElementById('iv-interviewer').style.display = 'none';
+  document.getElementById('iv-you').style.display = 'none';
+  document.getElementById('iv-fb').style.display = 'none';
+  const prog = document.getElementById('iv-progress');
+  prog.innerHTML = '';
+  for (let i = 0; i < 5; i++) {
+    const dot = document.createElement('span');
+    dot.className = 'iv-dot done';
+    prog.appendChild(dot);
+  }
+  const avg = report.average_score || 0;
+  const strengths = (report.strengths || []).map(s => `<li>${s}</li>`).join('');
+  const weaknesses = (report.weaknesses || []).map(w => `<li>${w}</li>`).join('');
+  const courses = (report.recommended_courses || []).map(c => `
+    <div class="iv-course">
+      <div><div class="c-name">${c.course_name || c.title || 'Course'}</div>
+      <div class="c-meta">${c.hours || ''}h · ${c.credential || ''}</div></div>
+      ${c.url ? `<a href="${c.url}" target="_blank">Start on SkillsBuild →</a>` : ''}
+    </div>
+  `).join('');
+  rEl.innerHTML = `
+    <div class="iv-report">
+      <div class="iv-report-score"><div class="big">${avg.toFixed(1)}</div><div class="sub">out of 5</div></div>
+      ${strengths ? `<h4 class="g">Strengths</h4><ul class="str">${strengths}</ul>` : ''}
+      ${weaknesses ? `<h4 class="r">Areas to Improve</h4><ul class="wk">${weaknesses}</ul>` : ''}
+      ${report.overall_feedback ? `<h4 class="b">Feedback</h4><p style="font-size:var(--font-subhead);color:var(--label-secondary);margin-bottom:var(--space-4);">${report.overall_feedback}</p>` : ''}
+      ${courses ? `<h4 class="b">Recommended IBM SkillsBuild Courses</h4>${courses}` : ''}
+      <button class="cta-btn" onclick="closeIV()" style="margin-top:var(--space-6);width:100%;">Close</button>
+    </div>
+  `;
+  speak(`Your interview is complete. You scored ${avg.toFixed(1)} out of 5 overall. ${report.overall_feedback || ''}`);
+}
+
+window.closeIV = function() {
+  document.getElementById('iv-overlay').classList.remove('open');
+  if (ivRec) { try { ivRec.abort(); } catch(_){} ivRec = null; }
+  ivSynth.cancel();
+  ivRecording = false;
+  ivSession = null;
+};
+
+// Load voices early
+if (ivSynth.onvoiceschanged !== undefined) {
+  ivSynth.onvoiceschanged = () => ivSynth.getVoices();
+}
 
 const DEMO_GOAL = "I want to work as a machine learning engineer at a healthcare company.";
 
@@ -1768,6 +2287,259 @@ function demoData() {
     },
   };
 }
+
+// ── Skill Gap Heatmap ───────────────────────────────────────────────────────
+// Maps course keywords to skill areas
+const SKILL_COURSE_MAP = {
+  'python':            ['python','programming','software','computer science','intro to computer'],
+  'machine learning':  ['machine learning','ml','artificial intelligence','ai','data science'],
+  'deep learning':     ['deep learning','neural','tensorflow','pytorch'],
+  'statistics':        ['statistics','stat','probability','calculus','math','linear algebra'],
+  'SQL':               ['database','sql','data','db2'],
+  'cloud computing':   ['cloud','aws','azure','ibm cloud','devops','containers'],
+  'cybersecurity':     ['security','cyber','cryptography','network security'],
+  'agile':             ['agile','scrum','project management','software engineering'],
+  'data visualization':['visualization','data viz','dashboard','matplotlib','plotting'],
+  'NLP':               ['nlp','natural language','text','linguistics','language processing'],
+  'Git':               ['git','version control','software engineering'],
+  'REST API':          ['api','rest','web','software engineering','backend'],
+  'Docker':            ['docker','container','kubernetes','devops','cloud'],
+  'design thinking':   ['design','ux','user experience','prototyping','hci'],
+};
+
+function computeHeatmap(role, courses, grades, skillGaps) {
+  if (!role) return [];
+  const allSkills = [...role.required_skills, ...(role.nice_to_have || []).slice(0, 3)];
+  const gapSet = new Set((skillGaps || []).map(g => g.toLowerCase()));
+
+  return allSkills.map(skill => {
+    const lower = skill.toLowerCase();
+    const matchers = SKILL_COURSE_MAP[lower] || [lower];
+
+    // Check if any course name matches
+    let bestScore = 0;
+    let matchedCourse = null;
+    for (const c of (courses || [])) {
+      const cName = (c.name || '').toLowerCase();
+      const cCode = (c.course_code || '').toLowerCase();
+      const hay = `${cName} ${cCode}`;
+      for (const m of matchers) {
+        if (hay.includes(m.toLowerCase())) {
+          const g = grades?.[String(c.id)];
+          const letter = g?.currentGrade || g?.finalGrade || '';
+          const RANK = {'A+':100,'A':95,'A-':90,'B+':85,'B':80,'B-':75,'C+':70,'C':65,'C-':60,'D':50};
+          const score = RANK[letter] || (letter ? 60 : 40);
+          if (score > bestScore) { bestScore = score; matchedCourse = { name: c.name, grade: letter }; }
+        }
+      }
+    }
+
+    // Check if it's explicitly a gap
+    const isGap = gapSet.has(lower) || [...gapSet].some(g => g.includes(lower) || lower.includes(g));
+    if (isGap && bestScore < 50) bestScore = Math.max(bestScore, 10);
+
+    const status = bestScore >= 75 ? 'covered' : bestScore >= 40 ? 'partial' : 'missing';
+    return { skill, score: bestScore, status, matchedCourse };
+  });
+}
+
+function renderHeatmap(heatmapData, roleName) {
+  if (!heatmapData?.length) return;
+  const grid = document.getElementById('heatmap-grid');
+  grid.innerHTML = '';
+  heatmapData.forEach(item => {
+    const row = document.createElement('div');
+    row.className = 'heatmap-row';
+    row.innerHTML = `
+      <div class="heatmap-skill">${item.skill}</div>
+      <div class="heatmap-bar-wrap"><div class="heatmap-bar ${item.status}" style="width:${item.score}%"></div></div>
+      <div class="heatmap-pct ${item.status}">${item.score}%</div>`;
+    row.title = item.matchedCourse
+      ? `Matched: ${item.matchedCourse.name}${item.matchedCourse.grade ? ' (' + item.matchedCourse.grade + ')' : ''}`
+      : 'No matching coursework found';
+    grid.appendChild(row);
+  });
+
+  // Overall readiness score
+  const avg = Math.round(heatmapData.reduce((s, h) => s + h.score, 0) / heatmapData.length);
+  const covered = heatmapData.filter(h => h.status === 'covered').length;
+  const gaps = heatmapData.filter(h => h.status === 'missing').length;
+  const circ = 2 * Math.PI * 26;
+  const offset = circ - (circ * avg / 100);
+  const color = avg >= 70 ? '#42be65' : avg >= 40 ? '#f1c21b' : '#fa4d56';
+
+  document.getElementById('heatmap-score').innerHTML = `
+    <div class="heatmap-score-ring">
+      <svg viewBox="0 0 64 64">
+        <circle class="ring-bg" cx="32" cy="32" r="26"/>
+        <circle class="ring-fg" cx="32" cy="32" r="26" stroke="${color}"
+          stroke-dasharray="${circ}" stroke-dashoffset="${offset}"/>
+      </svg>
+      <div class="heatmap-score-num" style="color:${color}">${avg}%</div>
+    </div>
+    <div class="heatmap-score-text">
+      <strong>Role Readiness: ${avg}%</strong><br>
+      ${covered} skill${covered !== 1 ? 's' : ''} covered · ${gaps} gap${gaps !== 1 ? 's' : ''} to close${
+        roleName ? ` for <strong>${roleName}</strong>` : ''}
+    </div>`;
+
+  document.getElementById('skill-heatmap').style.display = 'block';
+}
+
+// ── Job Matching Data ───────────────────────────────────────────────────────
+const JOB_LISTINGS = [
+  { title: 'Machine Learning Engineer Intern', company: 'IBM', team: 'IBM Data & AI', skills: ['python','machine learning','deep learning','scikit-learn','tensorflow'], url: 'https://www.ibm.com/careers/search?q=machine+learning+engineer+intern' },
+  { title: 'Data Scientist Intern', company: 'IBM', team: 'IBM Consulting', skills: ['python','pandas','statistics','SQL','data visualization'], url: 'https://www.ibm.com/careers/search?q=data+scientist+intern' },
+  { title: 'Cloud Engineer Intern', company: 'IBM', team: 'IBM Cloud', skills: ['cloud computing','Kubernetes','Docker','CI/CD','REST API'], url: 'https://www.ibm.com/careers/search?q=cloud+devops+engineer+intern' },
+  { title: 'Software Developer Intern', company: 'IBM', team: 'IBM Technology', skills: ['python','agile','Git','REST API','software engineering'], url: 'https://www.ibm.com/careers/search?q=software+developer+intern' },
+  { title: 'Cybersecurity Analyst Intern', company: 'IBM', team: 'IBM Security', skills: ['cybersecurity','network security','SIEM','incident response'], url: 'https://www.ibm.com/careers/search?q=cybersecurity+analyst+intern' },
+  { title: 'AI Research Intern', company: 'IBM', team: 'IBM Research', skills: ['deep learning','NLP','python','pytorch','transformers'], url: 'https://www.ibm.com/careers/search?q=AI+research+intern' },
+  { title: 'Product Management Intern', company: 'IBM', team: 'IBM Product & Strategy', skills: ['agile','design thinking','user research','communication','SQL'], url: 'https://www.ibm.com/careers/search?q=product+management+intern' },
+  { title: 'Full Stack Developer Intern', company: 'IBM', team: 'IBM Technology', skills: ['python','REST API','Git','Docker','agile'], url: 'https://www.ibm.com/careers/search?q=full+stack+developer+intern' },
+  { title: 'Data Engineer Intern', company: 'IBM', team: 'IBM Data & AI', skills: ['python','SQL','cloud computing','big data','Docker'], url: 'https://www.ibm.com/careers/search?q=data+engineer+intern' },
+  { title: 'Quantum Computing Research Intern', company: 'IBM', team: 'IBM Research', skills: ['python','mathematics','quantum computing','algorithms'], url: 'https://www.ibm.com/careers/search?q=quantum+computing+intern' },
+];
+
+function renderJobMatching(careerGoal, roadmapCourses, heatmapData) {
+  const goalLower = (careerGoal || '').toLowerCase();
+  const coveredSkills = new Set((heatmapData || []).filter(h => h.status === 'covered').map(h => h.skill.toLowerCase()));
+  const roadmapSkills = new Set();
+  (roadmapCourses || []).forEach(c => {
+    const cat = CATALOG_IDX[c.course_id];
+    if (cat?.skills) cat.skills.forEach(s => roadmapSkills.add(s.toLowerCase()));
+  });
+
+  // Score each job by relevance to career goal + skill match
+  const scored = JOB_LISTINGS.map(job => {
+    const jobHay = `${job.title} ${job.team} ${job.skills.join(' ')}`.toLowerCase();
+    const goalTerms = goalLower.split(/\s+/);
+    const relevance = goalTerms.reduce((s, t) => s + (jobHay.includes(t) ? 1 : 0), 0);
+    const skillMatch = job.skills.filter(s => coveredSkills.has(s.toLowerCase()) || roadmapSkills.has(s.toLowerCase())).length;
+    return { ...job, relevance, skillMatch, totalScore: relevance * 2 + skillMatch };
+  }).sort((a, b) => b.totalScore - a.totalScore).slice(0, 5);
+
+  const grid = document.getElementById('jobs-grid');
+  grid.innerHTML = '';
+  scored.forEach(job => {
+    const card = document.createElement('div');
+    card.className = 'job-card';
+    const skillTags = job.skills.map(s => {
+      const isMatch = coveredSkills.has(s.toLowerCase()) || roadmapSkills.has(s.toLowerCase());
+      return `<span class="job-skill-tag${isMatch ? ' match' : ''}">${s}</span>`;
+    }).join('');
+    const matchPct = Math.round((job.skillMatch / job.skills.length) * 100);
+    card.innerHTML = `
+      <div>
+        <div class="job-title">${job.title}</div>
+        <div class="job-company">${job.team}</div>
+        <div class="job-skills">${skillTags}</div>
+        <div class="job-unlock">
+          <svg width="10" height="10" viewBox="0 0 16 16" fill="currentColor"><path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"/></svg>
+          ${matchPct}% skill match after completing roadmap
+        </div>
+      </div>
+      <div class="job-cta">
+        <a class="btn-outline" href="${job.url}" target="_blank" rel="noopener">View →</a>
+      </div>`;
+    grid.appendChild(card);
+  });
+
+  document.getElementById('job-matching').style.display = 'block';
+}
+
+// ── Resume Bullet Generator ─────────────────────────────────────────────────
+function renderResumeBullets(studentName, roadmapCourses, role, heatmapData) {
+  const bullets = [];
+  const firstName = (studentName || 'Student').split(' ')[0];
+
+  // Bullet for each roadmap course
+  (roadmapCourses || []).slice(0, 5).forEach(c => {
+    const cat = CATALOG_IDX[c.course_id];
+    if (!cat) return;
+    const topSkills = cat.skills.slice(0, 3).join(', ');
+    bullets.push(`Completed IBM SkillsBuild "${cat.title}" certification (${cat.duration_hours}h), developing proficiency in ${topSkills}`);
+  });
+
+  // Role-targeted bullet
+  if (role) {
+    bullets.push(`Built targeted skill portfolio for ${role.title} at ${role.team}, covering ${role.required_skills.slice(0, 4).join(', ')} through IBM SkillsBuild coursework`);
+  }
+
+  // Gap closure bullet
+  const gaps = (heatmapData || []).filter(h => h.status === 'missing');
+  if (gaps.length > 0) {
+    bullets.push(`Proactively closed ${gaps.length} identified skill gap${gaps.length > 1 ? 's' : ''} (${gaps.map(g => g.skill).slice(0, 3).join(', ')}) through self-directed IBM SkillsBuild learning program`);
+  }
+
+  // Total hours
+  const totalHours = (roadmapCourses || []).reduce((s, c) => s + (c.duration_hours || 0), 0);
+  if (totalHours > 0) {
+    bullets.push(`Invested ${totalHours}+ hours in professional development through IBM SkillsBuild, earning industry-recognized credentials in AI, data science, and cloud computing`);
+  }
+
+  const container = document.getElementById('resume-bullets');
+  container.innerHTML = '';
+  bullets.forEach(b => {
+    const el = document.createElement('div');
+    el.className = 'resume-bullet';
+    el.innerHTML = `
+      <div class="bullet-icon"><svg viewBox="0 0 16 16"><path d="M5.5 7a.5.5 0 0 0 0 1h5a.5.5 0 0 0 0-1h-5zm0 2a.5.5 0 0 0 0 1h3a.5.5 0 0 0 0-1h-3zM14 4.5V14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2h5.5L14 4.5zm-3 0A1.5 1.5 0 0 1 9.5 3V1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V4.5h-2z"/></svg></div>
+      <div class="bullet-text">${b}</div>`;
+    container.appendChild(el);
+  });
+
+  window._resumeBullets = bullets;
+  document.getElementById('resume-gen').style.display = 'block';
+}
+
+function copyAllBullets() {
+  if (!window._resumeBullets?.length) return;
+  const text = window._resumeBullets.map(b => `• ${b}`).join('\n');
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.getElementById('resume-copy-btn');
+    btn.textContent = 'Copied!';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = 'Copy all to clipboard'; btn.classList.remove('copied'); }, 2000);
+  });
+}
+
+// ── Progress Tracking ───────────────────────────────────────────────────────
+let _progressState = {};
+
+function loadProgress() {
+  try { _progressState = JSON.parse(localStorage.getItem('sp-progress') || '{}'); } catch { _progressState = {}; }
+}
+
+function saveProgress() {
+  localStorage.setItem('sp-progress', JSON.stringify(_progressState));
+}
+
+function updateProgressUI(total) {
+  const completed = Object.values(_progressState).filter(Boolean).length;
+  const pct = total > 0 ? Math.round((completed / total) * 100) : 0;
+  document.getElementById('progress-count').textContent = completed;
+  document.getElementById('progress-total').textContent = total;
+  document.getElementById('progress-bar').style.width = pct + '%';
+  document.getElementById('progress-pct').textContent = pct + '%';
+  const overview = document.getElementById('progress-overview');
+  if (total > 0) overview.classList.remove('hidden');
+}
+
+function toggleCourseComplete(courseId, btn) {
+  _progressState[courseId] = !_progressState[courseId];
+  saveProgress();
+  if (_progressState[courseId]) {
+    btn.classList.add('checked');
+  } else {
+    btn.classList.remove('checked');
+  }
+  const total = document.querySelectorAll('.rm-check').length;
+  updateProgressUI(total);
+}
+
+// Expose to HTML onclick handlers
+window.toggleCourseComplete = toggleCourseComplete;
+window.copyAllBullets = copyAllBullets;
 </script>
 </body>
 </html>
